@@ -1,0 +1,5 @@
+# Install PyTorch FIRST (see README), otherwise pip picks the CPU-only build on Windows.
+ultralytics>=8.4.264
+opencv-python
+numpy
+pytest
