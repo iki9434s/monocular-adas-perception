@@ -2,4 +2,13 @@
 ultralytics>=8.4.264
 opencv-python
 numpy
+pandas
+matplotlib
+pillow
+lap
+imageio-ffmpeg
 pytest
+# For benchmark_onnx.py. onnxruntime-gpu 1.27 and newer needs CUDA 13.
+onnx
+onnxslim
+onnxruntime-gpu<1.27
