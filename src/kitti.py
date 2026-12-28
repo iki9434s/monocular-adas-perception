@@ -27,6 +27,17 @@ class KittiDrive:
             raise OSError(f"Could not read {self.image_paths[i]}")
         return img
 
+    def frame_number(self, i):
+        """Number in the file name, which can differ from the position i."""
+        return int(self.image_paths[i].stem)
+
+    def times(self):
+        """Capture time of every frame, in seconds since the first one."""
+        lines = (self.dir / "image_02" / "timestamps.txt").read_text().split("\n")
+        stamps = np.array([line.strip() for line in lines if line.strip()], dtype="datetime64[ns]")
+        seconds = (stamps - stamps[0]) / np.timedelta64(1, "s")
+        return np.array([seconds[self.frame_number(i)] for i in range(len(self))])
+
     def lidar(self, i):
         """LiDAR scan, (N, 4): x forward, y left, z up (metres), reflectance.
 
