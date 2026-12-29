@@ -129,3 +129,7 @@ foreach ($d in "0005", "0009", "0011", "0015") { .\.venv\Scripts\python track_ob
 ## Credits
 
 Data, including the images shown here: [KITTI Vision Benchmark Suite](https://www.cvlibs.net/datasets/kitti/) (Geiger et al., 2013), CC BY-NC-SA 3.0. Models: [Ultralytics YOLO26](https://docs.ultralytics.com/) (AGPL-3.0).
+
+## License
+
+The code is under [AGPL-3.0](LICENSE). KITTI data and the images made from it stay under the KITTI license above.
