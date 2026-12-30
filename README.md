@@ -1,5 +1,7 @@
 # Monocular ADAS Perception
 
+[![tests](https://github.com/smitsidapara/monocular-adas-perception/actions/workflows/tests.yml/badge.svg)](https://github.com/smitsidapara/monocular-adas-perception/actions/workflows/tests.yml)
+
 How accurately can a single camera judge the distance to road users? This project detects and tracks them, estimates distance and time-to-collision (TTC) from the camera alone, and checks both against LiDAR on real KITTI drives.
 
 ![Demo: camera view with distance and TTC, and a bird's-eye view comparing camera and LiDAR](docs/demo.gif)
@@ -125,6 +127,12 @@ foreach ($d in "0005", "0009", "0011", "0015") { .\.venv\Scripts\python track_ob
 # Tests, which don't need KITTI or a GPU
 .\.venv\Scripts\python -m pytest
 ```
+
+## Related projects
+
+- [lidar-object-detection](https://github.com/smitsidapara/lidar-object-detection): finds objects in LiDAR scans with C++17 and ROS 2
+- [aeb-test-bench](https://github.com/smitsidapara/aeb-test-bench): tests emergency braking with the measured camera errors
+- [drive-video-search](https://github.com/smitsidapara/drive-video-search): finds moments in driving video by text, distance and time-to-collision
 
 ## Credits
 

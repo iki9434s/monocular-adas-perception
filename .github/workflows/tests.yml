@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The tests need neither PyTorch nor KITTI, so the large packages are left out.
+      - run: pip install numpy pandas opencv-python-headless pytest
+      - run: python -m pytest
